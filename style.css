@@ -1,0 +1,310 @@
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #ff7eb3;
+    --secondary: #8e44ad;
+    --glass: rgba(255, 255, 255, 0.12);
+    --border: rgba(255, 255, 255, 0.25);
+    --yellow: #ffd700;
+}
+
+body {
+    background: linear-gradient(135deg, #2d0b3a 0%, #1a0521 100%);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* 1. Login Screen */
+#login-screen {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(45deg, #ff7eb3, #7afcff, #8e44ad);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.login-box { text-align: center; width: 90%; max-width: 400px; }
+.login-box h1 { margin-bottom: 10px; }
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 20px 0;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    outline: none;
+}
+.login-box button {
+    padding: 10px 30px;
+    border-radius: 30px;
+    border: none;
+    background: white;
+    color: var(--secondary);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.login-box button:hover { transform: scale(1.1); background: var(--primary); color: white; }
+
+/* 2. Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+.logo { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--primary); }
+.nav-links { display: flex; list-style: none; }
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.nav-links a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+/* 3. Hero Section */
+.hero { padding: 80px 10%; text-align: center; }
+.name-highlight { color: var(--primary); font-family: 'Pacifico', cursive; }
+
+/* 4. Slider */
+.slider-container { padding: 20px 10%; }
+.slider-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    height: 400px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(255, 126, 179, 0.4);
+}
+#auto-slider {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 1s ease-in-out;
+}
+
+/* 5. Pinterest Masonry Gallery */
+.gallery-section { padding: 50px 10%; }
+.section-title { text-align: center; margin-bottom: 40px; }
+
+.masonry-grid {
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.masonry-item {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.masonry-item img {
+    width: 100%;
+    display: block;
+    height: auto; /* Preserve aspect ratio */
+}
+
+.masonry-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px var(--primary);
+}
+
+/* 6. Controls & Player */
+.controls-container {
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.upload-box, .music-player { text-align: center; }
+audio { filter: invert(1); margin-top: 10px; }
+
+/* 7 & 8. Fandom Sections */
+.fandom-section {
+    padding: 50px 10%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.fandom-card {
+    width: 300px;
+    text-align: center;
+    transition: 0.3s;
+}
+.fandom-card:hover { transform: translateY(-10px); }
+.glow-num { font-size: 50px; font-weight: 800; }
+.dhoni-card .glow-num { color: var(--yellow); text-shadow: 0 0 20px var(--yellow); }
+.gill-card .glow-num { color: var(--primary); text-shadow: 0 0 20px var(--primary); }
+
+/* 9. Messages */
+.messages-container {
+    padding: 50px 10%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* 10. Floating Hearts */
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+.heart {
+    position: absolute;
+    color: rgba(255, 126, 179, 0.6);
+    animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+/* Footer */
+.footer { text-align: center; padding: 40px; opacity: 0.6; }
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .masonry-grid { column-count: 2; }
+}
+@media (max-width: 600px) {
+    .masonry-grid { column-count: 1; }
+    .nav-links { display: none; }
+    .hero { padding: 40px 5%; }
+    .messages-container { grid-template-columns: 1fr; }
+}
+/* --- UPDATED PREMIUM SLIDER SECTION --- */
+
+/* The outer container that provides spacing and alignment */
+.slider-container {
+    padding: 20px 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Glassmorphism Frame */
+.slider-wrapper {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    
+    /* Background for portrait/landscape gaps */
+    background: rgba(0, 0, 0, 0.4); 
+    
+    /* Modern UI Effects */
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    overflow: hidden;
+    
+    /* Pink & Purple Glow */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 
+                0 0 20px rgba(255, 126, 179, 0.3);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s ease;
+
+    /* Height Constraints */
+    height: 500px; /* Desktop Height */
+}
+
+/* The Actual Image - No Cropping */
+#auto-slider {
+    width: 100%;
+    height: 100%;
+    
+    /* CRITICAL: This ensures full image visibility */
+    object-fit: contain; 
+    
+    /* Centers the image within the frame */
+    display: block;
+    margin: auto;
+    
+    /* Smooth Transition Effect */
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease;
+    border-radius: 20px; /* Slight inner rounding */
+}
+
+/* Hover Effect for Premium Feel */
+.slider-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 
+                0 0 30px rgba(142, 68, 173, 0.4);
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+
+/* Tablet View */
+@media (max-width: 992px) {
+    .slider-container {
+        padding: 20px 5%;
+    }
+    .slider-wrapper {
+        height: 350px;
+    }
+}
+
+/* Mobile View */
+@media (max-width: 600px) {
+    .slider-container {
+        padding: 15px 3%;
+    }
+    .slider-wrapper {
+        height: 250px;
+        border-radius: 20px;
+    }
+    #auto-slider {
+        border-radius: 12px;
+    }
+}

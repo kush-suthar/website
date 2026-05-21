@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestie Hub | Princy</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container"></div>
+
+    <!-- 1. Password Login Screen -->
+    <div id="login-screen">
+        <div class="glass-card login-box">
+            <h1>🔐 Secret Entry</h1>
+            <p>Only for the Bestie! Enter password to unlock.</p>
+            <input type="password" id="pass-input" placeholder="Hint: chiku...">
+            <button onclick="checkPassword()">Unlock ✨</button>
+            <p id="error-msg" class="hidden">Wrong Password! 🤫</p>
+        </div>
+    </div>
+
+    <!-- Main Website Content (Hidden by default) -->
+    <div id="main-content" class="hidden">
+        
+        <!-- 2. Navbar -->
+        <nav class="navbar">
+            <div class="logo">BestieVibes</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#fandom">Fandom</a></li>
+                <li><a href="#messages">Quotes</a></li>
+            </ul>
+        </nav>
+
+        <!-- 3. Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content glass-card">
+                <h2>Hello, <span class="name-highlight">Princy!</span> ✨</h2>
+                <h3>Madam Ji | Danger Girl | Chota Don</h3>
+                <p>Welcome to our official friendship portal. No cringe, just vibes!</p>
+            </div>
+        </section>
+
+        <!-- 4. Automatic Image Slider -->
+        <section class="slider-container">
+            <div class="slider-wrapper glass-card">
+                <img id="auto-slider" src="" alt="Bestie Moments">
+            </div>
+        </section>
+
+        <!-- 5. Pinterest Style Gallery Section -->
+        <section id="gallery" class="gallery-section">
+            <div class="section-title">
+                <h2>Our Memory Wall</h2>
+                <p>A collection of our chaotic friendship!</p>
+            </div>
+
+            <!-- Upload Controls & Music -->
+            <div class="controls-container glass-card">
+                <div class="upload-box">
+                    <label for="image-upload">📸 Add New Memories:</label>
+                    <input type="file" id="image-upload" multiple accept="image/*">
+                </div>
+                
+                <!-- 6. Music Player -->
+                <div class="music-player">
+                    <p id="track-name">🎵 Now Playing: music1.mp3</p>
+                    <audio id="main-audio" controls>
+                        <source src="music/music1.mp3" type="audio/mpeg">
+                    </audio>
+                    <div class="upload-music">
+                        <label for="music-upload">Change Song:</label>
+                        <input type="file" id="music-upload" accept="audio/*">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div id="masonry-gallery" class="masonry-grid">
+                <!-- Uploaded images will appear here -->
+            </div>
+        </section>
+
+        <!-- 7 & 8. Cricket Fandom Sections -->
+        <section id="fandom" class="fandom-section">
+          
+
+            <div class="fandom-card gill-card glass-card">
+                <div class="glow-num">77</div>
+                <h3>Shubman Gill Squad</h3>
+                <p>Modern, stylish, and hitting boundaries just like us!</p>
+            </div>
+        </section>
+
+        <!-- 9. Friendship Message Section -->
+        <section id="messages" class="messages-container">
+            <div class="quote-card glass-card">
+                <p>"A good friend knows all your stories. A best friend helped you write them."</p>
+                <span>— Bestie Truth</span>
+            </div>
+            <div class="quote-card glass-card">
+                <p>"We'll be friends until we're old and senile... Then we'll be 'new' friends!"</p>
+                <span>— Future Plan</span>
+            </div>
+        </section>
+
+        <!-- 11. Footer -->
+        <footer class="footer">
+            <p>Created for the one and only Princy • 2026 ♾️</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
